@@ -23,6 +23,7 @@ import {
   SecurityEgressConfigSchema,
   SeoConfigSchema,
   DocumenterSectionSchema,
+  KimiSectionSchema,
 } from "./schema.js";
 
 describe("EvaluatorSectionSchema.panel", () => {
@@ -1365,5 +1366,60 @@ describe("BoberConfigSchema — seo section is optional, default-off (sc-1-1/sc-
     // Mirrors the egress-axis idiom (Pattern A): new opt-in sections are never
     // added to createDefaultConfig's base — only BoberConfigSchema.optional().
     expect(Object.hasOwn(BoberConfigSchema.parse(minimalBase), "seo")).toBe(false);
+  });
+});
+
+describe("KimiSectionSchema — opt-in Kimi Code delegation", () => {
+  const minimalBase = {
+    project: { name: "test-project", mode: "greenfield" as const },
+    planner: {},
+    generator: {},
+    evaluator: { strategies: [] },
+    sprint: {},
+    pipeline: {},
+    commands: {},
+  };
+
+  it("is absent when the config omits it", () => {
+    const parsed = BoberConfigSchema.parse(minimalBase);
+    expect(Object.hasOwn(parsed, "kimi")).toBe(false);
+  });
+
+  it("defaults to off, nothing delegated, no second opinions", () => {
+    expect(KimiSectionSchema.parse({})).toEqual({
+      enabled: false,
+      delegate: [],
+      secondOpinion: [],
+      rules: [],
+      maxSessions: 3,
+      maxRounds: 5,
+    });
+  });
+
+  it("parses a build-on-Kimi, plan-on-Claude setup", () => {
+    const parsed = BoberConfigSchema.parse({
+      ...minimalBase,
+      kimi: {
+        enabled: true,
+        delegate: ["generator"],
+        secondOpinion: ["planner", "evaluator"],
+        rules: ["Ask Kimi for a second opinion on every Solidity change"],
+        model: "k3.1-pro",
+      },
+    });
+    expect(parsed.kimi).toMatchObject({
+      enabled: true,
+      delegate: ["generator"],
+      secondOpinion: ["planner", "evaluator"],
+      model: "k3.1-pro",
+      maxSessions: 3,
+    });
+  });
+
+  it("rejects roles Kimi cannot take and limits above the cap", () => {
+    expect(() => KimiSectionSchema.parse({ delegate: ["evaluator"] })).toThrow();
+    expect(() => KimiSectionSchema.parse({ secondOpinion: ["generator"] })).toThrow();
+    expect(() => KimiSectionSchema.parse({ maxSessions: 4 })).toThrow();
+    expect(() => KimiSectionSchema.parse({ rules: [""] })).toThrow();
   });
 });

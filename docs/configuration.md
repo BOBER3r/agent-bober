@@ -83,6 +83,17 @@ All configuration lives in `bober.config.json` at your project root. The `init` 
     "docsDir": null                       // Optional override; wins over docsMode's default in every mode. Relative -> project root, '~' -> home dir, absolute -> used as-is
   },
 
+  // -- Kimi Code delegation (skill engine only, opt-in; see kimi.md) --
+  "kimi": {
+    "enabled": false,                     // Master switch; explicit "ask Kimi" requests work regardless
+    "delegate": [],                       // ["generator"] -- Kimi writes sprint code in its own worktree; Claude reviews, merges, evaluates
+    "secondOpinion": [],                  // ["planner", "evaluator"] -- read-only Kimi review after Claude's plan / passed evaluation
+    "rules": [],                          // Plain-language routing for chat, e.g. "Ask Kimi to re-check every Solidity change"
+    "model": "k3.1-pro",                  // Optional Kimi model alias; omit for Kimi Code's default
+    "maxSessions": 3,                     // Kimi sessions open at once (max 3)
+    "maxRounds": 5                        // Prompt rounds per Kimi session before Claude reports back
+  },
+
   // Solo-vs-team docsMode recipes:
   //   "documenter": { "docsMode": "committed" }                                 // solo repo (default): docs/sprints/<id>.md, committed with the code
   //   "documenter": { "docsMode": "local", "docsDir": ".bober-docs/sprints" }   // team: on-disk, gitignored, never committed

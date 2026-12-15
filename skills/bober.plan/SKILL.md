@@ -281,6 +281,10 @@ Resolve via either:
 
 The user resolves the questions via the `bober plan answer` CLI command (or by editing the spec file directly). Once all questions are answered, the runtime flips status to `ready` and the next `/bober-sprint` or `/bober-run` invocation can proceed.
 
+## Step 7.6: Kimi Second Opinion (only when configured)
+
+If `bober.config.json` has `kimi.enabled: true` and `kimi.secondOpinion` includes `"planner"`, invoke the `bober-kimi` skill (`/bober-kimi`) and run its **Procedure B** on the saved spec. Re-check each point Kimi raises at its source and list the confirmed ones, with your verdict, in the summary below. Kimi's points are claims until you confirm them.
+
 ## Step 8: Output Summary
 
 Present a clean, readable summary to the user:

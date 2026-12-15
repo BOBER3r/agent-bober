@@ -347,6 +347,49 @@ export const DocumenterSectionSchema = z.object({
 });
 export type DocumenterSection = z.infer<typeof DocumenterSectionSchema>;
 
+/**
+ * Roles Kimi Code can take over in the skill engine (`/bober-sprint`, `/bober-run`).
+ * Kimi works in its own git worktree; Claude reviews its diff and the Claude evaluator
+ * judges the sprint as usual.
+ */
+export const KimiDelegateRoleSchema = z.enum(["generator"]);
+export type KimiDelegateRole = z.infer<typeof KimiDelegateRoleSchema>;
+
+/**
+ * Roles Claude keeps, with a read-only Kimi second opinion afterwards. Claude re-checks
+ * every point Kimi raises at its source before acting on it.
+ */
+export const KimiSecondOpinionRoleSchema = z.enum(["planner", "evaluator"]);
+export type KimiSecondOpinionRole = z.infer<typeof KimiSecondOpinionRoleSchema>;
+
+/**
+ * Kimi Code delegation (opt-in, default off). Read by the `bober-kimi`, `bober.sprint`,
+ * `bober.run` and `bober.plan` skills; Kimi is driven through the local KAP server of Kimi Code
+ * Desktop with `agent-bober kimi`. The standalone TS pipeline (`agent-bober run`) does
+ * not use it: Kimi's subscription is for interactive use, so every delegation must come
+ * from a task the user started in a Claude session.
+ */
+export const KimiSectionSchema = z.object({
+  enabled: z.boolean().default(false),
+  /** Roles Kimi performs instead of the Claude subagent. */
+  delegate: z.array(KimiDelegateRoleSchema).default([]),
+  /** Roles Claude performs, followed by a read-only Kimi review. */
+  secondOpinion: z.array(KimiSecondOpinionRoleSchema).default([]),
+  /**
+   * Plain-language routing rules for ordinary chat outside the pipeline, e.g.
+   * "Ask Kimi for a second opinion on every Solidity change". Claude follows them
+   * in addition to explicit requests ("отдай Kimi", "ask Kimi").
+   */
+  rules: z.array(z.string().min(1)).default([]),
+  /** Kimi model alias, e.g. "k3.1-pro". Absent = Kimi Code's own default. */
+  model: z.string().min(1).optional(),
+  /** Kimi sessions open at once. */
+  maxSessions: z.number().int().min(1).max(3).default(3),
+  /** Prompt rounds per Kimi session before Claude reports back to the user. */
+  maxRounds: z.number().int().min(1).max(10).default(5),
+});
+export type KimiSection = z.infer<typeof KimiSectionSchema>;
+
 /** Well-known checkpoint mechanism names. */
 export const CheckpointMechanismSchema = z.enum(["noop", "cli", "disk", "pr"]);
 export type CheckpointMechanismName = z.infer<typeof CheckpointMechanismSchema>;
@@ -932,6 +975,8 @@ export const BoberConfigSchema = z.object({
   security: SecuritySectionSchema.optional(),
   // ── Sprint 1 (ultimate-seo-suite): SEO capability, default-off egress axes ──
   seo: SeoConfigSchema.optional(),
+  // ── Kimi Code delegation (opt-in, skill engine only) ──
+  kimi: KimiSectionSchema.optional(),
 });
 export type BoberConfig = z.infer<typeof BoberConfigSchema>;
 

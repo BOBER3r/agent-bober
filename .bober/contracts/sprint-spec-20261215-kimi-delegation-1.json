@@ -1,0 +1,97 @@
+{
+  "contractId": "sprint-spec-20261215-kimi-delegation-1",
+  "specId": "spec-20261215-kimi-delegation",
+  "sprintNumber": 1,
+  "title": "kimi config, agent-bober kimi CLI, bober.kimi skill and pipeline hooks",
+  "description": "Implements feat-1..feat-3 in one sprint.",
+  "status": "completed",
+  "createdAt": "2026-12-15T19:45:00Z",
+  "updatedAt": "2026-12-15T21:10:00Z",
+  "dependsOn": [],
+  "features": [
+    "feat-1",
+    "feat-2",
+    "feat-3"
+  ],
+  "successCriteria": [
+    {
+      "criterionId": "sc-1-1",
+      "description": "KimiSectionSchema with defaults off/empty; BoberConfigSchema accepts an optional `kimi`; tests cover absent, defaults, a full setup and invalid values.",
+      "verificationMethod": "unit-test",
+      "required": true
+    },
+    {
+      "criterionId": "sc-1-2",
+      "description": "src/kimi/kap.ts: loopback-only origin discovery, token only in the Authorization header, redacted errors, answer bodies for approvals and questions, wait states; unit tests with a fake fetch.",
+      "verificationMethod": "unit-test",
+      "required": true
+    },
+    {
+      "criterionId": "sc-1-3",
+      "description": "`agent-bober kimi` subcommands registered; `kimi status` prints clean JSON including this project's routing; routing reader tested.",
+      "verificationMethod": "unit-test",
+      "required": true
+    },
+    {
+      "criterionId": "sc-1-4",
+      "description": "bober.kimi skill (Procedures A/B/C, rules, red flags) and one-paragraph hooks in bober.sprint Step 5 and 7, bober.run 2/3e/3g, bober.plan 7.6; .claude/commands copies regenerated with init's inlining.",
+      "verificationMethod": "manual",
+      "required": true
+    },
+    {
+      "criterionId": "sc-1-5",
+      "description": "Live against Kimi Code Desktop 1.7.0: a manual-mode Kimi session in its own worktree implements a small task; approvals answered through the CLI; diff reviewed and merged fast-forward into the feature branch; tests pass when run independently. `kimi new --worktree` waits for the worktree and returns Kimi's cwd inside it; a missing branch fails clearly; `--kimi-model` is accepted by the server.",
+      "verificationMethod": "manual",
+      "required": true
+    },
+    {
+      "criterionId": "sc-1-6",
+      "description": "typecheck, typecheck:tests, lint (no new warnings), build and the full test suite green.",
+      "verificationMethod": "build",
+      "required": true
+    }
+  ],
+  "generatorNotes": "Port of a standalone KAP helper that was already exercised against Kimi Code Desktop 1.7.0.",
+  "evaluatorNotes": "Check that no skill changes behaviour when `kimi` is absent: every hook is gated on kimi.enabled. Not run through the bober-evaluator subagent: verified by the orchestrating session (typecheck, typecheck:tests, lint, build, full vitest, update-all --check, live runs) and by an independent review agent whose findings were fixed; evidence is in the PR description.",
+  "estimatedFiles": [
+    "src/kimi/kap.ts",
+    "src/kimi/kap.test.ts",
+    "src/cli/commands/kimi.ts",
+    "src/cli/commands/kimi.test.ts",
+    "src/cli/index.ts",
+    "src/config/schema.ts",
+    "src/config/schema.test.ts",
+    "skills/bober.kimi/SKILL.md",
+    "skills/bober.kimi/references/brief-template.md",
+    "skills/bober.sprint/SKILL.md",
+    "skills/bober.run/SKILL.md",
+    "skills/bober.plan/SKILL.md",
+    "skills/bober.using-bober/SKILL.md",
+    ".claude/commands/bober-kimi.md",
+    ".claude/commands/bober-sprint.md",
+    ".claude/commands/bober-run.md",
+    ".claude/commands/bober-plan.md",
+    ".claude/commands/bober-using-bober.md",
+    "docs/kimi.md",
+    "README.md",
+    "docs/configuration.md",
+    "docs/commands.md",
+    "VISION.md",
+    "CHANGELOG.md"
+  ],
+  "estimatedDuration": "medium",
+  "iterationHistory": [],
+  "nonGoals": [
+    "Kimi in the standalone pipeline.",
+    "yolo mode."
+  ],
+  "stopConditions": [
+    "KAP behaves differently from its published openapi in a way the client cannot handle."
+  ],
+  "definitionOfDone": "All required criteria met with evidence in the PR.",
+  "assumptions": [],
+  "outOfScope": [],
+  "ambiguityScore": 3,
+  "lastEvalId": null,
+  "completedAt": "2026-12-15T21:10:00Z"
+}

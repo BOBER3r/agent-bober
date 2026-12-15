@@ -103,6 +103,7 @@ The skill itself tells you which.
 - `bober.verify` (planned) — verification-before-completion discipline; prevents shipping unverified work
 - `bober.debug` (planned) — systematic debugging: reproduce → isolate → hypothesize → fix → verify
 - `bober.code-review` (planned) — advisory code review with risk-scored analysis using the knowledge graph
+- `bober.kimi` — hand the generator role or a second opinion to Kimi Code when `kimi` in `bober.config.json` says so or your human partner asks; Kimi's output is claims, never evidence
 
 ### Operations Skills
 

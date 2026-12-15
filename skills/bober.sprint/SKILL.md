@@ -203,6 +203,8 @@ Your final response must contain ONLY a JSON object (no markdown fences):
 
 ## Step 5: Spawn the Generator Subagent
 
+**Kimi delegation:** if `bober.config.json` has `kimi.enabled: true` and `kimi.delegate` includes `"generator"`, do NOT spawn `bober-generator`. Invoke the `bober-kimi` skill (`/bober-kimi`) and run its **Procedure A** (Kimi implements the sprint in its own git worktree; you review its diff before merging it into the feature branch), then continue with the evaluator step below. Otherwise spawn the generator as follows.
+
 **Before spawning:**
 1. Ensure the correct git branch exists and is checked out:
    ```bash
@@ -362,6 +364,8 @@ Respond with EXACTLY this JSON structure (no other text):
 ## Step 7: Process Evaluation Result
 
 ### If the sprint PASSES:
+
+**Kimi second opinion:** if `kimi.enabled` is `true` and `kimi.secondOpinion` includes `"evaluator"`, run the `bober-kimi` skill's **Procedure B** on the sprint diff before step 1. A defect Kimi raises that you confirm at its source turns this into a failure: add it to the evaluator feedback and go to "If the sprint FAILS". Record all its points under `kimiSecondOpinion` in the eval result.
 
 1. **Update the contract status** to `completed`:
    ```json

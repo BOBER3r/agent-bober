@@ -20,6 +20,7 @@
 | `/bober-security-audit` | On-demand stack-aware security audit of a path (or the working tree) -- spawns the `bober-security-auditor` subagent, presents severity-ranked findings; advisory-only |
 | `/bober-seo` | SEO/GEO suite orchestrator -- routes to the 8 workflows (`bober seo <workflow> [target]`), offline by default, live data behind two default-false egress axes; spawns `bober-seo-strategist`/`bober-seo-verifier` |
 | `/bober-verify` | Verification-before-completion -- run checks and confirm output before claiming success |
+| `/bober-kimi` | Hand the generator role or a second opinion to Kimi Code (per the `kimi` config or on request); Claude reviews everything Kimi produces -- see [kimi.md](kimi.md) |
 | `/bober-debug` | Systematic debugging -- reproduce, isolate, hypothesize, fix, verify |
 | `/bober-graph` | Manage the code graph index -- init, sync, status (requires tokensave or code-review-graph) |
 | `/bober-impact` | Analyse the impact radius and test coverage of a symbol or file |
