@@ -12,8 +12,7 @@ registered today:
 - **[code-review-graph](https://pypi.org/project/code-review-graph/)** — a Python package
   (`src/graph/backends/code-review-graph-backend.ts`).
 
-This page is the full reference. The README's [Graph Integration](../README.md#graph-integration-tokensave-or-code-review-graph)
-section is the short version.
+This page is the full reference. [Graph Integration](graph.md) is the short version.
 
 ---
 

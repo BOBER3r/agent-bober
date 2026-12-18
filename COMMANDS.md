@@ -2193,7 +2193,7 @@ gate** (runs on every passing sprint when `security.enabled === true`; critical-
 Claude Code — spawns the auditor subagent conversationally; advisory-only, never blocks and never writes
 code fixes). All three persist a human-readable artifact to `.bober/security/<id>-security-audit.md`. The
 `security` config section is **optional and default-off** — see the
-[Full Configuration Reference](./README.md#full-configuration-reference). agent-bober's own
+[Full Configuration Reference](./docs/configuration.md#full-configuration-reference). agent-bober's own
 `bober.config.json` **dogfoods** the gate with `security: { enabled: true, scanners: [] }` (LLM-only, no
 scanner binaries required). The whole feature is documented end-to-end in
 [docs/security-audit.md](./docs/security-audit.md).
