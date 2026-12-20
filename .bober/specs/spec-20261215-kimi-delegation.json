@@ -1,0 +1,68 @@
+{
+  "specId": "spec-20261215-kimi-delegation",
+  "version": 1,
+  "createdAt": "2026-12-15T19:45:00Z",
+  "updatedAt": "2026-12-15T21:10:00Z",
+  "title": "Kimi Code delegation: per-role routing to Kimi in the skill engine",
+  "description": "Let the user decide once, in bober.config.json, which work goes to Kimi Code (Moonshot AI) and which stays on Claude: Kimi as the generator in its own git worktree, read-only Kimi second opinions on the plan and the evaluation, plain-language routing rules for chat, and explicit requests on top. Kimi is driven through Kimi Code Desktop's local KAP server by a new `agent-bober kimi` CLI, always in manual approval mode; Claude reviews everything Kimi produces before it is merged or used.",
+  "mode": "brownfield",
+  "status": "completed",
+  "ambiguityScore": 3,
+  "clarificationQuestions": [],
+  "resolvedClarifications": [],
+  "assumptions": [
+    "Kimi Code Desktop >= 1.4 runs on the same machine and exposes the KAP REST server on loopback; verified against 1.7.0 (host 2.10.0).",
+    "Plugin agents are Claude subagents; Kimi is reached from the orchestrating Claude session, not as a subagent type."
+  ],
+  "outOfScope": [
+    "A Kimi provider for the standalone TS pipeline (`agent-bober run`): Kimi's subscription is for interactive use, and the Moonshot API is a separate paid product.",
+    "Delegating planner, curator, evaluator or documenter to Kimi.",
+    "Kimi Code's yolo permission mode."
+  ],
+  "features": [
+    {
+      "featureId": "feat-1",
+      "title": "kimi config section",
+      "priority": "must-have",
+      "description": "Optional `kimi` section: enabled, delegate (generator), secondOpinion (planner, evaluator), rules, model, maxSessions, maxRounds.",
+      "acceptanceCriteria": [
+        "AC1: A config without `kimi` parses unchanged and has no `kimi` key.",
+        "AC2: Invalid roles and limits above the caps fail validation."
+      ]
+    },
+    {
+      "featureId": "feat-2",
+      "title": "agent-bober kimi CLI",
+      "priority": "must-have",
+      "description": "KAP client and CLI: status (with project routing), list, new (manual, optional worktree, plan mode, model alias), show, send, steer, wait, read, answer (approvals and questions), cancel, archive.",
+      "acceptanceCriteria": [
+        "AC1: The token is read from the Kimi home, sent only in the Authorization header, only to loopback, and never appears in output or errors.",
+        "AC2: wait returns needs_decision with the pending interaction, idle, or still_running, and keeps waiting while the worktree is being set up."
+      ]
+    },
+    {
+      "featureId": "feat-3",
+      "title": "bober.kimi skill and pipeline hooks",
+      "priority": "must-have",
+      "description": "Skill with Procedure A (generator on Kimi with a review gate before merge), Procedure B (second opinion re-checked by Claude) and Procedure C (chat); bober.sprint, bober.run and bober.plan branch to it when the config says so.",
+      "acceptanceCriteria": [
+        "AC1: With kimi absent or disabled the skills behave exactly as before.",
+        "AC2: Kimi's output is treated as claims; nothing is merged before the review gate."
+      ]
+    }
+  ],
+  "nonFunctionalRequirements": [
+    "No new runtime dependency.",
+    "No network egress other than loopback to the KAP server."
+  ],
+  "techNotes": [
+    "KAP reference: GET /api/v1/kap.md on the running server."
+  ],
+  "sprints": [
+    "sprint-spec-20261215-kimi-delegation-1"
+  ],
+  "metadata": {
+    "source": "hand-written plan for a single sprint; the user asked for the change directly in chat"
+  },
+  "completedAt": "2026-12-15T21:10:00Z"
+}

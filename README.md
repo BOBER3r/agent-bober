@@ -175,6 +175,7 @@ All slash commands and the rest of the CLI are in [docs/commands.md](docs/comman
 | [MCP server](docs/mcp.md) | Setup for Cursor and Windsurf, and the MCP tools |
 | [Graph integration](docs/graph.md) | tokensave or code-review-graph as the code graph |
 | [Brownfield auto-discovery](docs/brownfield.md) | What `init` scans in an existing codebase and what it produces |
+| [Kimi Code delegation](docs/kimi.md) | Build on Kimi, plan and evaluate on Claude, Kimi second opinions: setup, the `kimi` config, limits |
 | [Lens panels and teams](docs/lenses-and-teams.md) | Multi-perspective evaluation and team definitions |
 | [Architecture](docs/architecture.md) | How the agents interact, state management, Playwright E2E and the shell scripts |
 

@@ -368,6 +368,20 @@ suggestion. A future sprint may promote this to a configurable field.
 | `architect.panel.lenses` | `string[]` | `[]` | 0.16.0 | Lens set to run. Empty `[]` uses the built-ins: `scalability`, `security`, `cost`, `operability`, `maintainability`, `reversibility`. |
 | `architect.panel.maxConcurrent` | `number` | `4` | 0.16.0 | Maximum lenses evaluated in parallel. Minimum 1. |
 
+### `kimi` section
+
+Kimi Code delegation for the skill engine (`/bober-sprint`, `/bober-run`, `/bober-plan`, chat). Opt-in; absent means off. The standalone `agent-bober run` pipeline does not read it. See [docs/kimi.md](./docs/kimi.md).
+
+| Field | Type | Default | Since | Description |
+|-------|------|---------|-------|-------------|
+| `kimi.enabled` | `boolean` | `false` | Unreleased | Master switch. Off: Kimi is used only when your human partner asks for it explicitly. |
+| `kimi.delegate` | `'generator'[]` | `[]` | Unreleased | Roles Kimi performs instead of the Claude subagent. `generator`: Kimi implements the sprint in its own git worktree, Claude reviews the diff before merging it into the feature branch, the Claude evaluator judges it. |
+| `kimi.secondOpinion` | `('planner'\|'evaluator')[]` | `[]` | Unreleased | Roles Claude performs, followed by a read-only Kimi review. Claude re-checks every point at its source; a confirmed evaluator-review defect fails the sprint back into the retry loop. |
+| `kimi.rules` | `string[]` | `[]` | Unreleased | Plain-language routing rules for ordinary chat outside the pipeline. |
+| `kimi.model` | `string` | unset | Unreleased | Kimi model alias (e.g. `k3.1-pro`). Unset: Kimi Code's default. |
+| `kimi.maxSessions` | `number` (1–3) | `3` | Unreleased | Kimi sessions open at once. |
+| `kimi.maxRounds` | `number` (1–10) | `5` | Unreleased | Prompt rounds per Kimi session before Claude reports back. |
+
 ### `documenter` section
 
 | Field | Type | Default | Since | Description |

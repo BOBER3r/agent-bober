@@ -34,6 +34,7 @@ import { registerIncidentCommand } from "./commands/incident.js";
 import { registerPlaybookCommand } from "./commands/playbook.js";
 import { registerConfigCommand } from "./commands/config.js";
 import { registerTelemetryCommand } from "./commands/telemetry.js";
+import { registerKimiCommand } from "./commands/kimi.js";
 import { registerWorktreeCommand } from "./commands/worktree.js";
 import { registerMemoryCommand } from "./commands/memory.js";
 import { registerFactsCommand } from "./commands/facts.js";
@@ -322,6 +323,9 @@ async function main(): Promise<void> {
 
   // ── telemetry ────────────────────────────────────────────────────
   registerTelemetryCommand(program);
+
+  // ── kimi ─────────────────────────────────────────────────────────
+  registerKimiCommand(program);
 
   // ── worktree ──────────────────────────────────────────────────────
   registerWorktreeCommand(program);

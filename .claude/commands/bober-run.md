@@ -218,6 +218,8 @@ When done, respond with EXACTLY this JSON structure (no other text):
 
 4. If the planner subagent failed or returned an error, report it and stop the pipeline.
 
+5. **Kimi second opinion:** if `kimi.enabled` is `true` and `kimi.secondOpinion` includes `"planner"`, run the `bober-kimi` skill's **Procedure B** on the new spec before Step 3. Re-check each point Kimi raises at its source; show the confirmed ones with your verdict at the plan checkpoint (in autopilot: write them to `.bober/handoffs/kimi-plan-review-<specId>.md` and re-run the planner only for confirmed defects).
+
 ---
 
 ## Step 3: Sprint Execution Loop
@@ -357,6 +359,8 @@ Your final response must contain ONLY a JSON object (no markdown fences):
 2. Log the curator result but do NOT read the full briefing into orchestrator context — the generator will read it from disk
 
 ### 3e. Spawn the Generator Subagent
+
+**Kimi delegation:** if `bober.config.json` has `kimi.enabled: true` and `kimi.delegate` includes `"generator"`, do NOT spawn `bober-generator`. Invoke the `bober-kimi` skill (`/bober-kimi`) and run its **Procedure A** (Kimi implements the sprint in its own git worktree; you review its diff before merging it into the feature branch), then continue with the evaluator step below. Otherwise spawn the generator as follows.
 
 Use the **Agent tool** to spawn a generator subagent.
 
@@ -553,6 +557,9 @@ When done, respond with EXACTLY this JSON structure (no other text):
 ### 3g. Process the Evaluation Result
 
 **On PASS:**
+
+**Kimi second opinion:** if `kimi.enabled` is `true` and `kimi.secondOpinion` includes `"evaluator"`, run the `bober-kimi` skill's **Procedure B** on the sprint diff before step 1. A defect Kimi raises that you confirm at its source turns this into a failure: add it to the evaluator feedback and follow "On FAIL" below. Record all its points under `kimiSecondOpinion` in the eval result.
+
 1. Update contract status to `completed`, set `completedAt` to current ISO-8601 timestamp, and save to `.bober/contracts/`.
 2. Update `.bober/progress.md` — change the sprint line to `[completed]`.
 3. Log event:
